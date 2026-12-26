@@ -1,0 +1,11 @@
+#!name=Checkin
+#!arguments=LON_MIN:0,LON_MAX:0,LAT_MIN:0,LAT_MAX:0,REMINDER1_HOUR:9,REMINDER1_MINUTE:20,REMINDER2_HOUR:22,REMINDER2_MINUTE:0,REMINDER_ENABLED:1,LOG_ENABLED:0
+
+[MITM]
+hostname = %APPEND% w3m.huawei.com
+
+[Script]
+checkin-json = type=http-request,pattern=^https:\/\/w3m\.huawei\.com\/mcloud\/mag\/ProxyForText\/w3mbm-new\/rest\/mattend\/punchCard,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/Joee-D/8k4mjzwqjvfm/main/script/checkin.js,script-update-interval=0,argument=lon_min={{{LON_MIN}}}&lon_max={{{LON_MAX}}}&lat_min={{{LAT_MIN}}}&lat_max={{{LAT_MAX}}}&log_enabled={{{LOG_ENABLED}}}
+checkin-response = type=http-response,pattern=^https:\/\/w3m\.huawei\.com\/mcloud\/mag\/ProxyForText\/w3mbm-new\/rest\/mattend\/punchCard,requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/Joee-D/8k4mjzwqjvfm/main/script/checkin.js,script-update-interval=0,argument=log_enabled={{{LOG_ENABLED}}}
+checkin-reminder-1 = type=cron,cronexp="0 {{{REMINDER1_MINUTE}}} {{{REMINDER1_HOUR}}} * * ?",wake-system=1,timeout=10,script-path=https://raw.githubusercontent.com/Joee-D/8k4mjzwqjvfm/main/script/checkin-reminder.js,script-update-interval=0,argument=log_enabled={{{LOG_ENABLED}}}&reminder_enabled={{{REMINDER_ENABLED}}}
+checkin-reminder-2 = type=cron,cronexp="0 {{{REMINDER2_MINUTE}}} {{{REMINDER2_HOUR}}} * * ?",wake-system=1,timeout=10,script-path=https://raw.githubusercontent.com/Joee-D/8k4mjzwqjvfm/main/script/checkin-reminder.js,script-update-interval=0,argument=log_enabled={{{LOG_ENABLED}}}&reminder_enabled={{{REMINDER_ENABLED}}}

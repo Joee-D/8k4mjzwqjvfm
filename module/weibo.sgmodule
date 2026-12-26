@@ -1,0 +1,11 @@
+#!name=Weibo
+
+[Script]
+weibo-json = type=http-response,pattern=^https:\/\/api\.weibo\.cn\/\d\/((statuses|search|profile)\/(container_timeline|container_detail_comment|container_detail)),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/Joee-D/8k4mjzwqjvfm/main/script/weibo.js,script-update-interval=0
+
+[Map Local]
+"^https:\/\/bootrealtime\.uve\.weibo\.com\/v\d\/ad\/realtime" data-type=text data="{}"
+"^https:\/\/bootpreload\.uve\.weibo\.com\/v\d\/ad\/preload" data-type=text data="{}"
+
+[MITM]
+hostname = %APPEND% api.weibo.cn,*.uve.weibo.com

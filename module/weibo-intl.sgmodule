@@ -1,0 +1,11 @@
+#!name=Weibo Intl
+
+[Script]
+weibo-intl-json = type=http-response,pattern=^https?:\/\/(weibointl\.api\.weibo\.cn\/portal\.php\?a=(get_coopen_ads|trends)|api\.weibo\.cn\/\d\/comments\/build_comments),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/Joee-D/8k4mjzwqjvfm/main/script/weibo-intl.js,script-update-interval=0
+
+[Map Local]
+"^https?:\/\/api\.weibo\.cn\/\d\/ad\/weibointl\?" data-type=text data="{}"
+"^https:\/\/bootpreload\.uve\.weibo\.com\/v\d\/ad\/preload" data-type=text data="{}"
+
+[MITM]
+hostname = %APPEND% *api.weibo.cn,*.uve.weibo.com

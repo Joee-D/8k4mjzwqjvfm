@@ -1,0 +1,12 @@
+#!name=Bilibili
+
+[Map Local]
+^https?:\/\/cm\.bilibili\.com\/cm\/api\/conversion\/mobile\/v2 data-type=text data="{\"code\":0,\"message\":\"success\"}" header="Content-Type:application/json"
+^https?:\/\/cm\.bilibili\.com\/cm\/api\/fees\/wise data-type=text data="{\"code\":0}" header="Content-Type:application/json"
+
+[Script]
+bilibili-json = type=http-response,pattern=^https:\/\/app\.bilibili\.com\/x\/(v2\/(splash\/(list|show)|feed\/index\?|account\/mine\?)|resource\/show\/tab\/v2),requires-body=1,max-size=0,script-path=https://raw.githubusercontent.com/Joee-D/8k4mjzwqjvfm/main/script/bilibili-json.js,script-update-interval=86400
+bilibili-proto = type=http-response,pattern=^https:\/\/(grpc\.biliapi\.net|app\.bilibili\.com)\/bilibili\.app\.(viewunite\.v1\.View\/(View|AIRelateAsync|PlayPause)|dynamic\.v2\.Dynamic\/DynAll)$,requires-body=1,binary-body-mode=1,max-size=0,script-path=https://raw.githubusercontent.com/Joee-D/8k4mjzwqjvfm/main/script/bilibili-proto.js,script-update-interval=86400
+
+[MITM]
+hostname = %APPEND% app.bilibili.com, grpc.biliapi.net, cm.bilibili.com

@@ -1,0 +1,7 @@
+#!name=Timecard
+
+[Panel]
+timecard = script-name=timecard,update-interval=3600
+
+[Script]
+timecard = type=generic,timeout=10,script-path=https://raw.githubusercontent.com/Joee-D/8k4mjzwqjvfm/main/script/timecard.js
